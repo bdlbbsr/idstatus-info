@@ -92,19 +92,12 @@
     </svg>`;
   }
 
-  function pinIcon() {
-    return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0">
-      <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z" stroke="#667085" stroke-width="1.7"/>
-      <circle cx="12" cy="10" r="2.2" stroke="#667085" stroke-width="1.7"/>
-    </svg>`;
-  }
-
   function ensureStyles() {
     if (document.getElementById("ids-review-embed-css")) return;
     const style = document.createElement("style");
     style.id = "ids-review-embed-css";
     style.textContent = `
-      .ids-rw{font-family:Inter,Roboto,Arial,sans-serif;color:#101828;box-sizing:border-box;width:100%;}
+      .ids-rw{font-family:Inter,Roboto,Arial,sans-serif;color:#101828;box-sizing:border-box;width:100%;--ids-primary:#2563eb;--ids-accent:#1d4ed8;}
       .ids-rw *,.ids-rw *::before,.ids-rw *::after{box-sizing:border-box;}
       .ids-rw a{text-decoration:none;color:inherit;}
       .ids-rw-card{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:14px 16px;}
@@ -114,16 +107,15 @@
       .ids-rw-logo img{width:100%;height:100%;object-fit:cover;}
       .ids-rw-body{flex:1;min-width:0;}
       .ids-rw-name{font-weight:700;font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:6px;}
-      .ids-rw-verified{color:#2563eb;font-size:14px;line-height:1;}
-      .ids-rw-meta{font-size:12px;color:#667085;margin:2px 0;display:flex;align-items:center;gap:4px;}
+      .ids-rw-verified{color:var(--ids-primary);font-size:14px;line-height:1;}
       .ids-rw-rating-row{display:flex;align-items:center;gap:6px;margin:2px 0 4px;}
       .ids-rw-score{font-weight:700;font-size:13px;}
       .ids-rw-count{color:#667085;font-size:12px;}
       .ids-rw-chevron{color:#98a2b3;font-size:18px;flex-shrink:0;}
       .ids-rw-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
       .ids-rw-header-left{display:flex;gap:12px;align-items:flex-start;min-width:0;}
-      .ids-rw-btn{background:#2563eb;color:#fff!important;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;display:inline-block;}
-      .ids-rw-btn:hover{background:#1d4ed8;}
+      .ids-rw-btn{background:var(--ids-primary);color:#fff!important;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;display:inline-block;}
+      .ids-rw-btn:hover{background:var(--ids-accent);}
       .ids-rw-summary{border:1px solid #e4e7ec;border-radius:10px;padding:14px;display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;}
       .ids-rw-overall{min-width:110px;}
       .ids-rw-overall-num{font-size:36px;font-weight:800;line-height:1;margin:0 0 6px;}
@@ -142,11 +134,24 @@
       .ids-rw-review-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;}
       .ids-rw-review-name{font-weight:700;font-size:13px;margin:0 0 2px;}
       .ids-rw-review-text{font-size:13px;color:#344054;margin:6px 0 0;line-height:1.45;}
+      .ids-rw-org-reply{margin-top:8px;padding:8px 10px;background:#f8fafc;border-left:3px solid var(--ids-primary);border-radius:4px;font-size:12px;color:#344054;line-height:1.4;}
+      .ids-rw-org-reply strong{display:block;margin-bottom:4px;color:var(--ids-accent);}
       .ids-rw-empty{color:#667085;font-size:13px;padding:8px 0;}
       .ids-rw-powered{margin-top:8px;font-size:11px;color:#98a2b3;text-align:right;}
-      .ids-rw-powered a{color:#2563eb;}
+      .ids-rw-powered a{color:var(--ids-primary);}
     `;
     document.head.appendChild(style);
+  }
+
+  function applyTheme(el, root) {
+    const primary = (el.getAttribute("data-primary") || "").trim();
+    const accent = (el.getAttribute("data-accent") || "").trim();
+    if (primary && /^#[0-9a-fA-F]{3,8}$/.test(primary)) {
+      root.style.setProperty("--ids-primary", primary);
+    }
+    if (accent && /^#[0-9a-fA-F]{3,8}$/.test(accent)) {
+      root.style.setProperty("--ids-accent", accent);
+    }
   }
 
   function logoHtml(org) {
@@ -221,8 +226,6 @@
       <div class="ids-rw-body">
         ${nameHtml(org)}
         ${ratingRow(stats, true)}
-        ${org.industry ? `<div class="ids-rw-meta">${escapeHtml(org.industry)}</div>` : ""}
-        ${org.location ? `<div class="ids-rw-meta">${pinIcon()}<span>${escapeHtml(org.location)}</span></div>` : ""}
       </div>
       <div class="ids-rw-chevron">›</div>
     </a>`;
@@ -237,8 +240,6 @@
           ${logoHtml(org)}
           <div>
             ${nameHtml(org)}
-            ${org.industry ? `<div class="ids-rw-meta">${escapeHtml(org.industry)}</div>` : ""}
-            ${org.location ? `<div class="ids-rw-meta">${pinIcon()}<span>${escapeHtml(org.location)}</span></div>` : ""}
           </div>
         </div>
         ${writeReviewBtn(org)}
@@ -265,12 +266,17 @@
             <div style="flex:1;min-width:0">
               <div class="ids-rw-review-top">
                 <div>
-                  <div class="ids-rw-review-name">${escapeHtml(review.reviewer || "Anonymous")}</div>
+                  <div class="ids-rw-review-name">${escapeHtml(review.reviewer || "Anonymous User")}</div>
                   ${starsHtml(review.rating, 12)}
                   <span class="ids-rw-count"> · ${escapeHtml(relativeTime(review.createdAt))}</span>
                 </div>
               </div>
               <p class="ids-rw-review-text">${escapeHtml(review.comment || review.title || "")}</p>
+              ${
+                review.orgReply?.text
+                  ? `<div class="ids-rw-org-reply"><strong>Organization response</strong>${escapeHtml(review.orgReply.text)}</div>`
+                  : ""
+              }
             </div>
           </div>`;
         });
@@ -309,6 +315,8 @@
         const data = payload?.data;
         if (!data?.organization) throw new Error("Invalid payload");
         el.innerHTML = renderWidget(type, data);
+        const root = el.querySelector(".ids-rw");
+        if (root) applyTheme(el, root);
       })
       .catch(() => {
         el.innerHTML = `<div class="ids-rw ids-rw-empty">Unable to load review widget.</div>`;

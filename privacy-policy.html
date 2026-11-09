@@ -59,10 +59,10 @@
   <body>
     <h1>Privacy Policy</h1>
     <p><strong>Effective Date:</strong> June 24, 2026</p>
-    <p><strong>Last Updated:</strong> September 12, 2026</p>
+    <p><strong>Last Updated:</strong> October 21, 2026</p>
 
     <div class="box">
-      <strong>🛡️ Important Disclosure & User Consent</strong><br /><br />
+      <strong>🛡️ Important Disclosure &amp; User Consent</strong><br /><br />
       ID Status collects and processes
       <b>location data, motion sensor data, and media access</b> to provide
       SafeMode safety features such as crash detection, overspeed alerts, and
@@ -87,7 +87,8 @@
     <p>
       This Privacy Policy explains how <strong>ID Status</strong> ("we", "us",
       or "our") collects, uses, and protects your information when you use our
-      mobile application and related services.
+      mobile application, website, and related services, including SafeMode
+      and our AI-assisted features.
     </p>
 
     <h2>1. Information We Collect</h2>
@@ -129,15 +130,40 @@
       </tr>
 
       <tr>
-        <td><b>Camera & Microphone</b></td>
+        <td><b>Camera &amp; Microphone</b></td>
         <td>
-          Used when you choose to add a photo, video, or voice-to-text
-          dictation to a post.
+          Used when you choose to add a photo, video, or voice dictation to
+          a post. Voice speech recognition is processed 100% locally on your
+          device via native speech APIs (free offline dictation). Audio
+          recordings are never captured, stored, or transmitted to our servers.
         </td>
       </tr>
 
       <tr>
-        <td><b>Media & Video Files</b></td>
+        <td><b>AI Voice Assistance &amp; Transcripts</b></td>
+        <td>
+          Spoken audio is converted to text locally on your device. Only the
+          resulting text prompt is transmitted via TLS encryption to process
+          search narrowing and draft generation (tasks, reminders, posts,
+          marketplace items, complaints, reviews). All AI-generated drafts
+          must be explicitly reviewed and confirmed on a Preview Confirmation
+          Card by the user before being finalized or published.
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>Content &amp; Entity Information</b></td>
+        <td>
+          Posts, messages, reviews, complaints, products, courses, tasks,
+          reminders, and media you choose to upload. When submitting a review
+          or complaint regarding a business or organization, the entered company
+          name is canonicalized and saved as a single unified entity to ensure
+          accurate, transparent public community feedback without duplicates.
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>Media &amp; Video Files</b></td>
         <td>
           Photos and videos you choose to upload — for posts, your profile
           picture, reviews, and similar content you create. Emergency alerts
@@ -162,20 +188,20 @@
         activated.
       </li>
       <li>
-        <b>Background Services:</b> Maintaining a foreground service with a
-        persistent notification to ensure stable monitoring.
-      </li>
-
-      <li>
         <b>Foreground Services:</b> Maintaining an active foreground service
         with a persistent status bar notification to keep the safety monitoring
         engine alive and prevent the operating system from terminating real-time
         crash detection.
       </li>
-
       <li>
-        <b>Service Improvement:</b> Analyzing anonymized sensor data to improve
-        collision detection accuracy.
+        <b>AI Assistance &amp; Search Narrowing:</b> Processing conversational
+        search filters (service providers, products, reviews, and courses) and
+        generating structured drafts based on user commands, requiring explicit
+        user confirmation before publishing.
+      </li>
+      <li>
+        <b>Service Improvement:</b> Analyzing anonymized sensor data and platform
+        metrics to improve crash detection accuracy and app reliability.
       </li>
     </ul>
 
@@ -187,7 +213,7 @@
       optional and can be managed in app settings.
     </p>
 
-    <h2>4. Age Requirement & Children’s Safety</h2>
+    <h2>4. Age Requirement &amp; Children’s Safety</h2>
     <p>
       <b
         >ID Status does not permit anyone under the age of 13 to create an
@@ -201,18 +227,14 @@
       steps to delete that information.
     </p>
     <p>
-      Users between the ages of 13 and 15 who do register are placed in a
-      restricted mode to ensure a safe environment:
+      Additional protections apply to younger registered users:
     </p>
     <ul>
-      <li>No messages or requests from unknown/unverified users.</li>
-      <li>Inability to interact with public profiles.</li>
-      <li>Connections restricted to verified family members only.</li>
-      <li>Profile information is hidden from public discovery and search.</li>
-      <li>Content is shared only within family members.</li>
+      <li>Users aged 15 and under are hidden from public profile discovery and search.</li>
+      <li>Users aged 13-14 can connect only with verified family members; this opens up to all connections at age 15.</li>
     </ul>
 
-    <h2>5. Identity Verification & Encryption</h2>
+    <h2>5. Identity Verification &amp; Encryption</h2>
     <p>
       To verify family relationships and prevent unauthorized access, we use a
       secure verification process. All sensitive identity records or individual
@@ -238,32 +260,41 @@
     <ul>
       <li>
         <b>Emergency Contacts:</b> Sharing your location/status with contacts
-        you have chosen.
+        you have chosen during an active safety event.
+      </li>
+      <li>
+        <b>AI Cloud Sub-Processors &amp; Model Training Prohibition:</b> Text prompts
+        sent to the AI Assistant may be processed by enterprise cloud infrastructure
+        (e.g., Google Cloud / Vertex AI / Gemini API) strictly under enterprise
+        confidentiality agreements. User prompts, transcripts, and personal data
+        are processed ephemerally and are <b>strictly never used to train public
+        foundation models or third-party AI models</b>.
       </li>
       <li>
         <b>Legal Requirements:</b> Compliance with valid legal requests or
-        safety regulations.
+        safety regulations from public authorities.
       </li>
     </ul>
 
-    <h2>7. Data Retention & Deletion</h2>
-    <p>Users have the right to manage their data:</p>
+    <h2>7. Data Retention &amp; Deletion</h2>
+    <p>Users have the right to manage and permanently delete their data:</p>
     <ul>
       <li>
-        <b>Account Deletion:</b> You can delete your account and all associated
-        personal data via the <b>Settings</b> menu.
+        <b>In-App Account Deletion:</b> You can permanently delete your account and all associated
+        personal and safety data via the <b>Settings</b> menu in the app.
       </li>
       <li>
-        <b>Data Purge:</b> Upon account deletion, all location logs and personal
-        identifiers are permanently removed from our databases.
+        <b>Online Web Deletion Portal:</b> You can submit an account and data deletion request directly from our web portal at <a href="https://idstatus.com/account-management" target="_blank">https://idstatus.com/account-management</a> (or <a href="https://idstatus.com/delete-account" target="_blank">https://idstatus.com/delete-account</a>).
       </li>
       <li>
-        <b>Request via Email:</b> You may also contact us at the email below for
-        manual data deletion requests.
+        <b>Data Purge &amp; Retention:</b> Upon account deletion, all personal profile records, location logs, posts, comments, reviews, complaints, products, courses, tasks, reminders, and emergency contact associations are permanently removed from our active databases. Under applicable statutory and regulatory legal obligations, an encrypted compliance archive of account records is retained for 180 days solely for regulatory or law-enforcement compliance and is permanently and automatically purged thereafter. No biometric data is ever collected or retained.
+      </li>
+      <li>
+        <b>Request via Email:</b> You may also contact us at <a href="mailto:contact@idstatus.com">contact@idstatus.com</a> for manual data deletion requests.
       </li>
     </ul>
 
-    <h2>8. User Control & Privacy Choices</h2>
+    <h2>8. User Control &amp; Privacy Choices</h2>
     <p>
       Users have control over how their information and app permissions are
       managed:
@@ -274,8 +305,13 @@
         from your device settings.
       </li>
       <li>
+        <b>AI Features Control:</b> The AI Assistant is entirely optional.
+        You can enable or disable AI features at any time in the app under
+        <b>Settings &gt; Modules &gt; "AI Feature"</b>.
+      </li>
+      <li>
         <b>Safety Features:</b> Background location and safety monitoring
-        features can be enable / disable from the app settings.
+        features can be enabled / disabled from the app settings.
       </li>
       <li>
         <b>Profile Control:</b> You can update your profile information and
@@ -283,7 +319,47 @@
       </li>
     </ul>
 
-    <h2>9. Policy Updates</h2>
+    <h2>9. Regional &amp; International Privacy Disclosures (10-Country Compliance)</h2>
+    <p>
+      ID Status serves a global community and complies with applicable data
+      protection laws across our 10 supported regional operational jurisdictions:
+    </p>
+    <ul>
+      <li>
+        <b>India:</b> Fully compliant with the Digital Personal Data Protection Act,
+        2023 (DPDP Act). Users have rights to access summary data, correct or erase
+        personal data, nominate a representative, and seek prompt grievance redressal.
+      </li>
+      <li>
+        <b>United States:</b> Compliant with the California Consumer Privacy Act as
+        amended by the California Privacy Rights Act (CCPA/CPRA) and state consumer
+        privacy legislation. ID Status does not sell personal data or share personal
+        data for cross-context behavioral advertising.
+      </li>
+      <li>
+        <b>Japan:</b> Compliant with the Act on the Protection of Personal Information
+        (APPI). Japanese users have rights to request disclosure of retained personal
+        data, corrections, additions, deletions, and cessation of use.
+      </li>
+      <li>
+        <b>Latin America (Chile, Argentina, Mexico, Peru, Colombia, Bolivia):</b> In
+        compliance with Chile Law No. 19.628, Argentina Personal Data Protection Act
+        No. 25.326, Mexico Federal Law on Protection of Personal Data Held by Private
+        Parties (LFPDPPP), Peru Personal Data Protection Law No. 29733, Colombia
+        Statutory Law 1581 of 2012, and Bolivia privacy principles, users possess full
+        ARCO rights (Access, Rectification, Cancellation, and Opposition).
+      </li>
+      <li>
+        <b>Papua New Guinea:</b> User data is collected and managed under strict
+        statutory fair-processing principles and robust 256-bit data encryption standards.
+      </li>
+    </ul>
+    <p>
+      Users in any jurisdiction can exercise their data rights directly through in-app
+      settings or by sending a request to <a href="mailto:contact@idstatus.com">contact@idstatus.com</a>.
+    </p>
+
+    <h2>10. Policy Updates</h2>
     <p>
       We may update this Privacy Policy from time to time to reflect changes in
       our app, services, legal requirements, or safety features. When we make
@@ -292,15 +368,15 @@
       after any updates means you accept the revised Privacy Policy.
     </p>
 
-    <h2>10. Security</h2>
+    <h2>11. Security</h2>
     <p>
       We use industry-standard security measures, including 256-bit SSL/TLS
       encryption for all data in transit and at rest.
     </p>
 
-    <h2>11. Contact Us</h2>
+    <h2>12. Contact Us</h2>
     <p>
-      Email: contact@idstatus.com<br />
+      Email: <a href="mailto:contact@idstatus.com">contact@idstatus.com</a><br />
       Website: <a href="https://idstatus.com">www.idstatus.com</a>
     </p>
 

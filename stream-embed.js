@@ -167,7 +167,7 @@
     stylesInserted = true;
     const style = document.createElement("style");
     style.textContent =
-      "a h6, a h6 span, a span { text-decoration: none!important; color: inherit; }";
+      "[data-idstatus-embed] a h6, [data-idstatus-embed] a h6 span, [data-idstatus-embed] a span { text-decoration: none!important; color: inherit; }";
     document.head.appendChild(style);
   }
 
@@ -244,6 +244,10 @@
       widgetRoot.getAttribute("data-width") || fromHref.width || "500px";
     const height =
       widgetRoot.getAttribute("data-height") || fromHref.height || "300px";
+    const primaryColor =
+      widgetRoot.getAttribute("data-primary") || "#333333";
+    const accentColor =
+      widgetRoot.getAttribute("data-accent") || "#ff7700";
 
     if (link) {
       link.style.display = "none";
@@ -288,9 +292,9 @@
     <div style="${getInlineStyle(widgetHeaderStyle)}">
       <div style="${getInlineStyle(dFlexAbout)}">
         <img src="${LOGO_URL}" alt="ID Status Logo" style="${getInlineStyle({ height: "1.5rem", marginRight: "10px" })}" />
-        <span style="${getInlineStyle(logoStyle)}">ID Status</span>
+        <span style="${getInlineStyle({ ...logoStyle, color: accentColor })}">ID Status</span>
       </div>
-      <div style="${getInlineStyle({ border: 0, padding: "6px 0.8rem", fontSize: "0.8rem", backgroundColor: "#333", color: "#fff", borderRadius: "4px" })}">
+      <div style="${getInlineStyle({ border: 0, padding: "6px 0.8rem", fontSize: "0.8rem", backgroundColor: primaryColor, color: "#fff", borderRadius: "4px" })}">
         <a href="${profileUrl(username)}" style="${getInlineStyle({ color: "#fff", textDecoration: "none" })}" target="_blank" rel="noopener noreferrer">Follow ${safeName}</a>
       </div>
     </div>
@@ -349,7 +353,7 @@
           <div style="${getInlineStyle(cardBodyContentStyle)}">
             <p style="${getInlineStyle(cardBodyParagraphStyle)}" id="${postId}-content">${safePreview}</p>
             ${content.length > 333 ? `<span id="${postId}-more-content" style="display: none;">${safeRest}</span>` : ""}
-            ${content.length > 333 ? `<span data-idstatus-read-more="${postId}" style="${getInlineStyle(readMoreLink)}">Read More</span>` : ""}
+            ${content.length > 333 ? `<span data-idstatus-read-more="${postId}" style="${getInlineStyle({ ...readMoreLink, color: primaryColor })}">Read More</span>` : ""}
           </div>
           ${mediaTag}
         </div>
@@ -389,7 +393,9 @@
         if (state.cursor) {
           url.searchParams.append("cursor", state.cursor);
         }
-        const response = await fetch(url.toString());
+        const response = await fetch(url.toString(), {
+          credentials: "omit",
+        });
         if (!response.ok) {
           throw new Error("Network response was not ok");
         }
@@ -436,7 +442,15 @@
       console.error('No container with id "widget-container" found.');
       return;
     }
-    widgets.forEach((node, index) => mountWidget(node, index));
+    widgets.forEach((node, index) => {
+      // FE-17: older snippets only carry id="widget-container". The styles
+      // above are scoped to [data-idstatus-embed], so tag those containers
+      // too or they render without the scoped CSS.
+      if (!node.hasAttribute("data-idstatus-embed")) {
+        node.setAttribute("data-idstatus-embed", "1");
+      }
+      mountWidget(node, index);
+    });
   }
 
   if (document.readyState === "loading") {
