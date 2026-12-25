@@ -154,12 +154,23 @@
     return "";
   }
 
+  // Follow opens the profile (following needs an account).
   function profileUrl(username) {
     const clean = String(username || "")
       .trim()
       .replace(/^\/+/, "");
     if (!clean) return SITE_ORIGIN;
     return `${SITE_ORIGIN}/${encodeURIComponent(clean)}`;
+  }
+
+  // Names and photos open the public Status Card, which needs no sign-in
+  // (owner 2026-12-10).
+  function statusUrl(username) {
+    const clean = String(username || "")
+      .trim()
+      .replace(/^\/+/, "");
+    if (!clean) return SITE_ORIGIN;
+    return `${SITE_ORIGIN}/status/${encodeURIComponent(clean)}`;
   }
 
   function addCustomStyles() {
@@ -337,7 +348,7 @@
           return `
       <div style="${getInlineStyle(rowSepStyle)}">
         <div style="${getInlineStyle(cardHeaderStyle)}">
-          <a href="${profileUrl(post.user?.username || username)}" target="_blank" rel="noopener noreferrer" style="${getInlineStyle({ textDecoration: "none", color: "inherit" })}">
+          <a href="${statusUrl(post.user?.username || username)}" target="_blank" rel="noopener noreferrer" style="${getInlineStyle({ textDecoration: "none", color: "inherit" })}">
             <div style="${getInlineStyle(dFlex)}">
               <div style="${getInlineStyle(avatarCoverStyle)}">
                 ${avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" alt="" style="${getInlineStyle(bigAvatarStyle)}" />` : ""}

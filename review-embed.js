@@ -26,10 +26,19 @@
       .replace(/'/g, "&#39;");
   }
 
+  // Write a Review opens the profile (writing needs an account).
   function profileUrl(username) {
     const clean = String(username || "").trim().replace(/^\/+/, "");
     if (!clean) return SITE_ORIGIN;
     return `${SITE_ORIGIN}/${encodeURIComponent(clean)}`;
+  }
+
+  // The name and the compact card open the public Status Card, which needs
+  // no sign-in (owner 2026-12-10).
+  function statusUrl(username) {
+    const clean = String(username || "").trim().replace(/^\/+/, "");
+    if (!clean) return SITE_ORIGIN;
+    return `${SITE_ORIGIN}/status/${encodeURIComponent(clean)}`;
   }
 
   function formatCount(n) {
@@ -110,6 +119,7 @@
       .ids-rw-verified{color:var(--ids-primary);font-size:14px;line-height:1;}
       .ids-rw-rating-row{display:flex;align-items:center;gap:6px;margin:2px 0 4px;}
       .ids-rw-score{font-weight:700;font-size:13px;}
+      .ids-rw-verified-chip{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#ecfdf3;color:#067647;border:1px solid #abefc6;font-size:11px;font-weight:600;}
       .ids-rw-count{color:#667085;font-size:12px;}
       .ids-rw-chevron{color:#98a2b3;font-size:18px;flex-shrink:0;}
       .ids-rw-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
@@ -161,11 +171,17 @@
     return `<div class="ids-rw-logo">${buildingIcon()}</div>`;
   }
 
-  function nameHtml(org) {
+  // linked: the name is a link to the Status Card (not inside the compact
+  // card, which is a link already).
+  function nameHtml(org, linked) {
     const badge = org.isVerified
       ? `<span class="ids-rw-verified" title="Verified">✔</span>`
       : "";
-    return `<div class="ids-rw-name">${escapeHtml(org.fullname)}${badge}</div>`;
+    const name = escapeHtml(org.fullname);
+    const text = linked
+      ? `<a href="${escapeHtml(statusUrl(org.username))}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">${name}</a>`
+      : name;
+    return `<div class="ids-rw-name">${text}${badge}</div>`;
   }
 
   function ratingRow(stats, compact) {
@@ -220,7 +236,7 @@
   function renderCompact(data) {
     const org = data.organization;
     const stats = data.stats;
-    const href = profileUrl(org.username);
+    const href = statusUrl(org.username);
     return `<a class="ids-rw ids-rw-card ids-rw-compact" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
       ${logoHtml(org)}
       <div class="ids-rw-body">
@@ -239,7 +255,7 @@
         <div class="ids-rw-header-left">
           ${logoHtml(org)}
           <div>
-            ${nameHtml(org)}
+            ${nameHtml(org, true)}
           </div>
         </div>
         ${writeReviewBtn(org)}
@@ -266,7 +282,13 @@
             <div style="flex:1;min-width:0">
               <div class="ids-rw-review-top">
                 <div>
-                  <div class="ids-rw-review-name">${escapeHtml(review.reviewer || "Anonymous User")}</div>
+                  <div class="ids-rw-review-name">${escapeHtml(review.reviewer || "Anonymous User")}${
+                    review.verifiedBooking
+                      ? '<span class="ids-rw-verified-chip">&#10003; Verified booking</span>'
+                      : review.verifiedCustomer
+                        ? '<span class="ids-rw-verified-chip">&#10003; Verified customer</span>'
+                        : ""
+                  }</div>
                   ${starsHtml(review.rating, 12)}
                   <span class="ids-rw-count"> · ${escapeHtml(relativeTime(review.createdAt))}</span>
                 </div>
